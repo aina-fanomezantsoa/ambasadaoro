@@ -1,4 +1,6 @@
 import "server-only";
+import { db } from "@/db";
+import { adminEmail } from "@/db/account";
 import { env } from "./env";
 
 /** F17: e-mail to the admin through Resend. */
@@ -10,10 +12,10 @@ export async function alertAdmin(subject: string, text: string) {
       "content-type": "application/json",
     },
     // shortcut: Resend's shared sender only reaches the Resend account's own address,
-    // so ADMIN_EMAIL must be that address; verify a domain to change it.
+    // so the admin e-mail must be that address; verify a domain to change it.
     body: JSON.stringify({
       from: "Ambasadaoro <onboarding@resend.dev>",
-      to: env("ADMIN_EMAIL"),
+      to: await adminEmail(db()),
       subject,
       text,
     }),

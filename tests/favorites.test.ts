@@ -1,8 +1,6 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { parseFavorites } from "../src/lib/favorites";
 import { accountMessage, whatsappHref } from "../src/lib/whatsapp";
-
-afterEach(() => vi.unstubAllEnvs());
 
 describe("favorites and WhatsApp", () => {
   it("F09: keeps only listing ids from what the device stored", () => {
@@ -44,13 +42,12 @@ describe("favorites and WhatsApp", () => {
   });
 
   it("F10: prefills the message, and shows nothing without a number", () => {
-    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "+261 34 00 000 00");
-    expect(whatsappHref("A & B")).toBe("https://wa.me/261340000000?text=A%20%26%20B");
+    expect(whatsappHref("+261 34 00 000 00", "A & B")).toBe(
+      "https://wa.me/261340000000?text=A%20%26%20B",
+    );
     for (const other of ["034 00 000 00", "00261340000000"]) {
-      vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", other);
-      expect(whatsappHref()).toBe("https://wa.me/261340000000");
+      expect(whatsappHref(other)).toBe("https://wa.me/261340000000");
     }
-    vi.stubEnv("NEXT_PUBLIC_WHATSAPP_NUMBER", "");
-    expect(whatsappHref("x")).toBeNull();
+    expect(whatsappHref("", "x")).toBeNull();
   });
 });

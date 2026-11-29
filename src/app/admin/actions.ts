@@ -3,11 +3,11 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/db";
+import { adminEmail, adminPasswordHash } from "@/db/account";
 import { allowAttempt } from "@/db/rate-limit";
 import { action, UserError } from "@/lib/action";
 import { endSession, startSession } from "@/lib/auth";
 import { clientIp } from "@/lib/client-ip";
-import { env } from "@/lib/env";
 import { verifyPassword } from "@/lib/rules";
 
 const signIn = action(
@@ -16,8 +16,8 @@ const signIn = action(
     if (!(await allowAttempt(db(), `login:${await clientIp()}`, 5, 15))) {
       throw new UserError("Trop d'essais. Réessayez dans 15 minutes.");
     }
-    const passwordOk = verifyPassword(password, env("ADMIN_PASSWORD_HASH"));
-    if (!passwordOk || email.toLowerCase() !== env("ADMIN_EMAIL").toLowerCase()) {
+    const passwordOk = verifyPassword(password, await adminPasswordHash(db()));
+    if (!passwordOk || email.toLowerCase() !== (await adminEmail(db())).toLowerCase()) {
       throw new UserError("E-mail ou mot de passe incorrect.");
     }
     await startSession();

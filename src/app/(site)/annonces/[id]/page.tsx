@@ -9,6 +9,7 @@ import { FavoriteButton } from "@/components/favorite-button";
 import { Rating } from "@/components/rating";
 import { Status } from "@/components/status";
 import { db } from "@/db";
+import { whatsappNumber } from "@/db/account";
 import { publicListing } from "@/db/listings";
 import { publicReviews } from "@/db/reviews";
 import { photoUrl } from "@/lib/cloudinary";
@@ -30,7 +31,10 @@ async function Listing({ params }: { params: Promise<{ id: string }> }) {
 
   const reviews = await publicReviews(db());
   const host = (await headers()).get("host");
-  const whatsapp = whatsappHref(accountMessage(listing, `https://${host}/annonces/${id}`));
+  const whatsapp = whatsappHref(
+    await whatsappNumber(db()),
+    accountMessage(listing, `https://${host}/annonces/${id}`),
+  );
   const details = accountDetails(listing);
 
   const texts = [

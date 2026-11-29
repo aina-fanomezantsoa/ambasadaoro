@@ -1,8 +1,7 @@
 import Link from "next/link";
-import { whatsappHref } from "@/lib/whatsapp";
+import { Suspense } from "react";
 import { Chat, Shield } from "../icons";
-
-const whatsapp = whatsappHref();
+import { WhatsappLink } from "./whatsapp-link";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -21,15 +20,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <Link href="/#faq">Questions fréquentes</Link>
             <Link href="/regles">Règles et garantie</Link>
           </nav>
-          {whatsapp && (
-            <a
-              href={whatsapp}
-              className="ml-auto flex min-h-11 items-center gap-2 rounded-3xl bg-accent px-5 font-medium text-on-accent"
-            >
+          <Suspense>
+            <WhatsappLink className="ml-auto flex min-h-11 items-center gap-2 rounded-3xl bg-accent px-5 font-medium text-on-accent">
               <Chat className="size-4" />
               WhatsApp
-            </a>
-          )}
+            </WhatsappLink>
+          </Suspense>
         </div>
         <div className="border-t border-white/5">
           <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-6 px-4">
@@ -62,15 +58,12 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         </Link>
       </footer>
 
-      {whatsapp && (
-        <a
-          href={whatsapp}
-          className="fixed right-3 bottom-6 z-20 flex size-14 flex-col items-center justify-center rounded-2xl bg-accent text-xs font-semibold text-on-accent shadow-lg"
-        >
+      <Suspense>
+        <WhatsappLink className="fixed right-3 bottom-6 z-20 flex size-14 flex-col items-center justify-center rounded-2xl bg-accent text-xs font-semibold text-on-accent shadow-lg">
           <Chat className="size-5" />
           Aide
-        </a>
-      )}
+        </WhatsappLink>
+      </Suspense>
     </>
   );
 }
