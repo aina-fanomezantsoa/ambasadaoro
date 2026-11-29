@@ -107,3 +107,11 @@ Statut : ✅ validé · 🟡 provisoire · ❓ ouvert
 | 52 | Filtres | Recherche et deux filtres sur la même ligne ; raccourcis HDV retirés (modifie 49) | ✅ |
 | 53 | Textes d'accueil | Titre et bio modifiables dans l'admin, page « Accueil » avec l'image (F19) | ✅ |
 | 54 | Admin | Pas de navigation publique, « Voir le site » à la place de WhatsApp ; lien « Commandes » retiré, la page reste à /admin/commandes | ✅ |
+
+## Série 11 — paramètres du compte (2026-11-29)
+
+| # | Sujet | Décision | Statut |
+|---|-------|----------|--------|
+| 55 | Paramètres | L'admin change son e-mail (code envoyé à l'adresse actuelle), son mot de passe (ancien, nouveau, confirmation) et le numéro WhatsApp (mot de passe actuel). Valeurs en base, l'environnement sert de départ (F20) ; remplace en partie 39 | ✅ |
+| 56 | Avis et statistiques | Pages admin retirées (retire F16, la modération de 21 et 46, 47). Les avis restent publics ; ceux déjà masqués le restent | ✅ |
+| 57 | Accès perdu | `npm run admin:reset` oublie l'e-mail et le mot de passe choisis et revient à ceux de l'environnement | 🟡 |

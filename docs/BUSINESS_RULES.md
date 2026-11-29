@@ -31,11 +31,14 @@
 - **BR-31** Le code de commande est aléatoire, non séquentiel, d'au moins 8 caractères.
 - **BR-32** Un litige s'ouvre au plus 7 jours après la livraison ; issues : `remboursé`, `échangé`, `rejeté`.
 - **BR-33** La garantie couvre la récupération du compte, pas le bannissement.
-- **BR-34** Un avis (note de 1 à 5, 500 caractères max) par commande livrée ; l'admin peut le masquer, pas le modifier.
+- **BR-34** Un avis (note de 1 à 5, 500 caractères max) par commande livrée ; personne ne le modifie ; la modération est retirée (décision 56).
 
-## Catalogue et statistiques
+## Catalogue
 - **BR-40** Le public ne voit ni les brouillons ni les annonces retirées.
 - **BR-41** Les filtres se combinent (ET). Le tri par défaut place les disponibles avant les réservés et les vendus.
 - **BR-42** Popularité = nombre de vues de la fiche, une par appareil et par jour (à confirmer).
-- **BR-43** CA du mois = somme des commandes livrées, moins les remboursées.
-- **BR-44** Taux de litige = litiges non rejetés ÷ commandes livrées du mois de livraison.
+
+## Paramètres du compte
+- **BR-50** L'e-mail, le mot de passe et le numéro WhatsApp choisis dans l'admin remplacent ceux de l'environnement.
+- **BR-51** L'e-mail ne change qu'avec le code à 6 chiffres envoyé à l'adresse actuelle : 10 minutes, un seul usage, une nouvelle demande annule la précédente ; 3 envois et 5 essais ratés par 15 minutes.
+- **BR-52** Changer le mot de passe ou le numéro exige le mot de passe actuel (5 essais ratés par 15 minutes). Nouveau mot de passe : 12 caractères au moins ; les autres sessions sont fermées.

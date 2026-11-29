@@ -22,7 +22,7 @@ De haut en bas :
 4. Nombre de comptes disponibles, pastille « Garantie 7 jours » et menu de tri.
 5. Grille de cartes : 1 colonne sur mobile, 2 sur tablette, 3 sur ordinateur.
 6. Sous la grille : « Comment acheter » et questions fréquentes (textes originaux).
-7. Bouton d’aide flottant WhatsApp, affiché si `NEXT_PUBLIC_WHATSAPP_NUMBER` est rempli.
+7. Bouton d’aide flottant WhatsApp, affiché si un numéro est renseigné (paramètres ou `NEXT_PUBLIC_WHATSAPP_NUMBER`).
 
 Les annonces « à la une » ouvrent la grille de l'accueil (F01).
 
@@ -30,7 +30,7 @@ Les annonces « à la une » ouvrent la grille de l'accueil (F01).
 « Android et iOS » · titre sur 2 lignes · photo 16:10 (nombre de photos à ajouter avec les photos) · pastilles (HDV, niveaux des héros) · prix en Ar et statut · séparateur pointillé · vendeur et « Garantie 7 jours ».
 
 ## Administration
-Pas de navigation publique : en-tête « Ambasadaoro » et bouton « Voir le site » (nouvel onglet). Menu : Nouvelle annonce, Accueil (titre, bio, image), Avis, Statistiques, Se déconnecter.
+Pas de navigation publique : en-tête « Ambasadaoro » et bouton « Voir le site » (nouvel onglet). Menu : Nouvelle annonce, Accueil (titre, bio, image), Paramètres (e-mail, mot de passe, WhatsApp), Se déconnecter.
 
 ## Fiche compte
 Une grande photo, les autres en vignettes dessous (toucher une vignette l'affiche en grand). Puis prix, statut, toutes les caractéristiques et le bouton principal « Contacter sur WhatsApp » (compte disponible seulement).
@@ -47,7 +47,7 @@ Texte foncé sur l’orange (contraste AA). Pas de bouton « Vendre », de conne
 | Suivi | liste locale vide | bouton désactivé | « Code ou téléphone incorrect » |
 | Favoris | « Aucun favori » | squelettes | idem catalogue |
 | Règles et garantie | — | — | — |
-| Admin : annonces, commandes, litiges, avis, statistiques | « Rien à traiter » | squelettes | message détaillé |
+| Admin : annonces, commandes, litiges | « Rien à traiter » | squelettes | message détaillé |
 
 ## Accessibilité
 Contraste AA, cibles de 44 px, labels visibles (y compris sur les filtres), focus visible, texte alternatif sur les photos, statut jamais indiqué par la couleur seule, aucun défilement horizontal de la page.

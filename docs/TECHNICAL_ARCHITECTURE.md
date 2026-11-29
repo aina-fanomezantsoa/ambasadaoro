@@ -11,7 +11,7 @@ Versions et quotas relevés par recherche web le 2026-11-27, à revérifier à l
 | Style | Tailwind CSS |
 | Base | PostgreSQL sur Neon (gratuit : 1 Go, 100 CU-heures par mois) |
 | ORM | Drizzle, migrations versionnées |
-| Admin | E-mail et mot de passe d'un seul compte, définis dans l'environnement (scrypt, cookie signé, essais limités) |
+| Admin | E-mail et mot de passe d'un seul compte, définis dans l'environnement puis modifiables dans l'admin (scrypt, cookie signé, essais limités) |
 | Photos | Cloudinary, envoi signé, compression automatique |
 | Preuve de paiement | ID de transaction en texte, contrainte unique en base |
 | E-mail | Resend, vers la seule adresse de l'admin |
@@ -24,7 +24,7 @@ Non vérifiés à ce jour : Resend, Drizzle, conditions commerciales de Netlify 
 
 ```
 src/app/(public)/   accueil, catalogue, fiche, commande, suivi, règles
-src/app/admin/      annonces, commandes, statistiques
+src/app/admin/      annonces, commandes, accueil, paramètres
 src/db/             schéma et requêtes
 src/lib/            règles métier, validation, auth
 ```
