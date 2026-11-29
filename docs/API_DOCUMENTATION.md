@@ -16,6 +16,8 @@ Entrées validées avec Zod. Réponse : `{ ok: true, data }` ou `{ ok: false, er
 | `acceptPayment`, `rejectPayment` | admin | paiement | déjà traité |
 | `markDelivered`, `cancelOrder` | admin | commande | statut incompatible |
 | `openDispute`, `closeDispute` | admin | commande, motif, issue | délai de 7 jours dépassé |
-| `hideReview`, `showReview` | admin | avis | avis introuvable |
+| `requestEmail`, `verifyEmail` | admin | nouvel e-mail, puis code | adresse invalide, code incorrect ou expiré, trop d'essais |
+| `changePassword` | admin | ancien, nouveau, confirmation | ancien incorrect, trop court, confirmation différente |
+| `changeWhatsapp` | admin | numéro, mot de passe actuel | numéro invalide, mot de passe incorrect |
 
-Toute action admin vérifie la session côté serveur. Le catalogue, la fiche et les statistiques sont lus par des Server Components.
+Toute action admin vérifie la session côté serveur. Le catalogue et la fiche sont lus par des Server Components.

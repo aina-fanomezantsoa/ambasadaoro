@@ -45,16 +45,10 @@ async function Dashboard({ searchParams }: { searchParams: Promise<Params> }) {
           Accueil
         </Link>
         <Link
-          href="/admin/avis"
+          href="/admin/parametres"
           className="flex h-11 items-center rounded-3xl bg-surface px-5 font-medium"
         >
-          Avis
-        </Link>
-        <Link
-          href="/admin/statistiques"
-          className="flex h-11 items-center rounded-3xl bg-surface px-5 font-medium"
-        >
-          Statistiques
+          Paramètres
         </Link>
         <form action={logout}>
           <button className="h-11 rounded-3xl bg-surface px-5 font-medium">Se déconnecter</button>

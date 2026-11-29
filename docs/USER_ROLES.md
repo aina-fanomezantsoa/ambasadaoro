@@ -7,9 +7,9 @@
 | Suivre une commande, laisser un avis | oui (la sienne) | non |
 | Créer, publier, retirer une annonce | non | oui |
 | Valider ou refuser un paiement, livrer, annuler | non | oui |
-| Gérer les litiges, masquer un avis | non | oui |
-| Voir noms, téléphones, statistiques | non | oui |
+| Gérer les litiges, changer les paramètres du compte | non | oui |
+| Voir noms, téléphones | non | oui |
 
-- Un seul admin : l'e-mail `ADMIN_EMAIL` et le mot de passe dont le hachage est `ADMIN_PASSWORD_HASH`. Tout autre essai est refusé.
-- Aucun compte acheteur, aucune inscription. Changer d'admin ou de mot de passe = changer les variables d'environnement (`npm run admin:password` donne le hachage du mot de passe choisi) ; les sessions ouvertes sont alors fermées.
-- L'admin ne peut pas supprimer une commande ni modifier le texte d'un avis.
+- Un seul admin : un e-mail et un mot de passe, ceux de `/admin/parametres` ou à défaut `ADMIN_EMAIL` et `ADMIN_PASSWORD_HASH` (BR-50). Tout autre essai est refusé.
+- Aucun compte acheteur, aucune inscription. L'e-mail et le mot de passe se changent dans `/admin/parametres` ; en cas d'accès perdu, `npm run admin:reset` revient aux valeurs de l'environnement.
+- L'admin ne peut pas supprimer une commande ni modifier un avis.

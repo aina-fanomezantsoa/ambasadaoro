@@ -1,4 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -41,8 +42,8 @@ describe("reviews", () => {
     await expect(r.createReview(db, ids[1], 9, "")).rejects.toThrow();
 
     expect(await r.publicReviews(db)).toMatchObject({ count: 2, average: 3.5 });
-    const bad = (await r.adminReviews(db)).find((row) => row.review.rating === 2)!;
-    await r.setReviewHidden(db, bad.review.id, true);
+    // Reviews hidden before the moderation page was removed stay hidden.
+    await db.update(s.reviews).set({ hidden: true }).where(eq(s.reviews.rating, 2));
     const visible = await r.publicReviews(db);
     expect(visible).toMatchObject({ count: 1, average: 5 });
     expect(visible.latest.map((x) => x.comment)).toEqual(["Parfait"]);

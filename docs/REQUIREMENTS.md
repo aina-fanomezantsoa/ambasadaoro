@@ -21,10 +21,11 @@ Sources : [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md), [DECISIONS.md](DECISIO
 | F13 | Admin : accès | Connexion réservée au seul admin ; aucune page ou action admin accessible sans elle |
 | F14 | Admin : annonces | Créer, modifier, publier, retirer, marquer vendu ; brouillon invisible du public |
 | F15 | Admin : commandes | Valider ou refuser un paiement, marquer livré, ouvrir et clore un litige (remboursement ou échange) |
-| F16 | Admin : statistiques | Chiffre d'affaires, nombre de ventes, taux de litige, par mois |
+| F16 | Admin : statistiques | Retirée (décision 56) |
 | F17 | Alerte | E-mail à l'admin quand une référence de paiement est déposée |
 | F18 | Image d'accueil | L'admin choisit ou retire l'image de fond du catalogue (JPEG, PNG ou WebP, 5 Mo) |
 | F19 | Titre et bio d'accueil | L'admin modifie le titre (120 car.) et la bio (1000 car.) du catalogue ; titre vide = titre d'origine, bio vide = pas de paragraphe |
+| F20 | Admin : paramètres | Changer l'e-mail (code envoyé à l'adresse actuelle), le mot de passe (ancien, nouveau, confirmation) et le numéro WhatsApp (mot de passe actuel) |
 
 ## V2
 

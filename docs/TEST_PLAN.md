@@ -15,7 +15,7 @@
 | BR-32, BR-34 | litige au 8e jour et second avis refusés |
 | BR-40 | brouillon et retiré absents du public |
 | BR-06 | vendu masqué au 8e jour |
-| BR-43, BR-44 | chiffres sur un jeu de données connu |
+| BR-50, BR-51 | valeur de l'environnement par défaut ; code ancien, expiré ou réutilisé refusé |
 | F13 | chaque action admin refusée sans session admin |
 
 ## Manuels
@@ -24,6 +24,7 @@
 - Photos : trop lourde, mauvais format, 9e photo.
 - Corrections : annuler une commande, refuser un ID, retirer une annonce.
 - E-mail d'alerte reçu et liens WhatsApp corrects.
+- Paramètres : code reçu, nouveau mot de passe accepté à la connexion, nouveau numéro sur le site (BR-52).
 
 ## Critère de livraison
 Tous les tests passent **sur le site déployé**, pas seulement en local, et un contact WhatsApp a été fait avec un vrai téléphone depuis une fiche.
